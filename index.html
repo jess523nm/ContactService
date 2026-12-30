@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Helpful Sites for Your Journey</title>
+
+<style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        padding: 50px 20px;
+        font-family: Georgia, serif;
+        background: #f5f4ed;
+        color: #34483a;
+    }
+
+    h1 {
+        text-align: center;
+        font-size: clamp(28px, 5vw, 40px);
+        font-weight: normal;
+        margin-bottom: 40px;
+    }
+
+    .site-list {
+        max-width: 650px;
+        margin: auto;
+        display: grid;
+        gap: 14px;
+    }
+
+    .site-link {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 15px;
+        padding: 20px 24px;
+        background: #ffffff;
+        border: 1px solid #d4ddcf;
+        border-radius: 10px;
+        color: #34483a;
+        text-decoration: none;
+        font-size: 19px;
+        transition: 0.2s ease;
+    }
+
+    .site-link:hover,
+    .site-link:focus-visible {
+        background: #e4ecdf;
+        border-color: #829b7b;
+        transform: translateY(-2px);
+    }
+
+    .coming-soon {
+        font-family: Arial, sans-serif;
+        font-size: 11px;
+        white-space: nowrap;
+        background: #eee7d6;
+        color: #786743;
+        padding: 6px 10px;
+        border-radius: 20px;
+    }
+
+    .arrow {
+        color: #829b7b;
+        font-size: 22px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Helpful Sites for Your Journey</h1>
+
+<main class="site-list" id="siteList"></main>
+
+<script>
+const sites = [
+    {
+        name: "Four Directions Nourishment Guide",
+        path: "FourDirectionsNourishmentGuide"
+    },
+    {
+        name: "Moon Phase Life Guide",
+        path: "MoonPhaseLifeGuide"
+    },
+    {
+        name: "Freedom Gardens",
+        path: "FreedomGardens"
+    },
+    {
+        name: "Bloom ESL",
+        path: "BloomESL"
+    },
+    {
+        name: "Bloom Spanish",
+        path: "BloomSpanish"
+    },
+    {
+        name: "Bloom French",
+        path: "BloomFrench"
+    },
+    {
+        name: "Ninja Phonics",
+        path: "NinjaPhonics",
+        comingSoon: true
+    },
+    {
+        name: "Childhood Trauma Impact Assessment",
+        path: "childhood-trauma-impact-assessment"
+    },
+    {
+        name: "Peril Zone Calculator",
+        path: "peril-zone-calculator"
+    }
+];
+
+const siteList = document.getElementById("siteList");
+
+sites.forEach(site => {
+    const link = document.createElement("a");
+
+    link.className = "site-link";
+    link.href = `https://jess523nm.github.io/${site.path}/`;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+
+    link.innerHTML = `
+        <span>${site.name}</span>
+        ${site.comingSoon
+            ? '<span class="coming-soon">Coming Soon</span>'
+            : '<span class="arrow">↗</span>'}
+    `;
+
+    siteList.appendChild(link);
+});
+</script>
+
+</body>
+</html>
