@@ -1,11 +1,4 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Helpful Sites for Your Journey</title>
-
 <style>
     * {
         box-sizing: border-box;
@@ -13,16 +6,24 @@
 
     body {
         margin: 0;
+        min-height: 100vh;
         padding: 50px 20px;
         font-family: Georgia, serif;
-        background: #f5f4ed;
-        color: #34483a;
+        color: #383642;
+        background:
+            radial-gradient(ellipse at top left, #d5f4f7, transparent 50%),
+            radial-gradient(ellipse at top right, #f7d9ee, transparent 45%),
+            radial-gradient(ellipse at bottom left, #e8ddf7, transparent 50%),
+            radial-gradient(ellipse at bottom right, #fff4b8, transparent 45%),
+            #fffdfb;
+        background-attachment: fixed;
     }
 
     h1 {
         text-align: center;
         font-size: clamp(28px, 5vw, 40px);
         font-weight: normal;
+        color: #383642;
         margin-bottom: 40px;
     }
 
@@ -40,105 +41,71 @@
         gap: 15px;
         padding: 20px 24px;
         background: #ffffff;
-        border: 1px solid #d4ddcf;
-        border-radius: 10px;
-        color: #34483a;
+        border: 1px solid #d4ccd9;
+        border-radius: 12px;
+        color: #383642;
         text-decoration: none;
         font-size: 19px;
+        box-shadow: 0 3px 8px rgba(80, 70, 100, 0.06);
         transition: 0.2s ease;
+    }
+
+    .site-link:nth-child(1) {
+        background: #e2f6f7;
+    }
+
+    .site-link:nth-child(2) {
+        background: #eee5fa;
+    }
+
+    .site-link:nth-child(3) {
+        background: #e5f3dc;
+    }
+
+    .site-link:nth-child(4) {
+        background: #fff5cf;
+    }
+
+    .site-link:nth-child(5) {
+        background: #fbe5ee;
+    }
+
+    .site-link:nth-child(6) {
+        background: #e2edfc;
+    }
+
+    .site-link:nth-child(7) {
+        background: #fce8d7;
+    }
+
+    .site-link:nth-child(8) {
+        background: #eee8f5;
+    }
+
+    .site-link:nth-child(9) {
+        background: #dff1f4;
     }
 
     .site-link:hover,
     .site-link:focus-visible {
-        background: #e4ecdf;
-        border-color: #829b7b;
-        transform: translateY(-2px);
+        border-color: #a397bb;
+        transform: translateY(-3px);
+        box-shadow: 0 5px 12px rgba(80, 70, 100, 0.14);
+        filter: brightness(1.025);
     }
 
     .coming-soon {
         font-family: Arial, sans-serif;
         font-size: 11px;
         white-space: nowrap;
-        background: #eee7d6;
-        color: #786743;
+        background: #fff8dc;
+        color: #826d45;
         padding: 6px 10px;
         border-radius: 20px;
     }
 
     .arrow {
-        color: #829b7b;
+        color: #807496;
         font-size: 22px;
     }
 </style>
-</head>
-
-<body>
-
-<h1>Helpful Sites for Your Journey</h1>
-
-<main class="site-list" id="siteList"></main>
-
-<script>
-const sites = [
-    {
-        name: "Four Directions Nourishment Guide",
-        path: "FourDirectionsNourishmentGuide"
-    },
-    {
-        name: "Moon Phase Life Guide",
-        path: "MoonPhaseLifeGuide"
-    },
-    {
-        name: "Freedom Gardens",
-        path: "FreedomGardens"
-    },
-    {
-        name: "Bloom ESL",
-        path: "BloomESL"
-    },
-    {
-        name: "Bloom Spanish",
-        path: "BloomSpanish"
-    },
-    {
-        name: "Bloom French",
-        path: "BloomFrench"
-    },
-    {
-        name: "Ninja Phonics",
-        path: "NinjaPhonics",
-        comingSoon: true
-    },
-    {
-        name: "Childhood Trauma Impact Assessment",
-        path: "childhood-trauma-impact-assessment"
-    },
-    {
-        name: "Peril Zone Calculator",
-        path: "peril-zone-calculator"
-    }
-];
-
-const siteList = document.getElementById("siteList");
-
-sites.forEach(site => {
-    const link = document.createElement("a");
-
-    link.className = "site-link";
-    link.href = `https://jess523nm.github.io/${site.path}/`;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-
-    link.innerHTML = `
-        <span>${site.name}</span>
-        ${site.comingSoon
-            ? '<span class="coming-soon">Coming Soon</span>'
-            : '<span class="arrow">↗</span>'}
-    `;
-
-    siteList.appendChild(link);
-});
-</script>
-
-</body>
-</html>
